@@ -186,7 +186,7 @@ def convert_statistic_data(
     return [
         StatisticData(
             start=row.dt,
-            sum=row.reading * factor,
+            sum=(row.reading - BASELINE_READING) * factor,
             state=row.reading * factor,
         )
         for row in data

@@ -54,6 +54,12 @@ DISPLAY_UNIT_OPTIONS: list[str] = [
 ]
 
 
+# Meter reading (native unit) that statistic sums are measured from.
+# Sums are stored relative to this reading, so the first imported row has a
+# sum of ~0 and Home Assistant doesn't count the whole meter reading as usage.
+BASELINE_READING: float = 984679.4
+
+
 class UnrecognizedUnitError(exceptions.HomeAssistantError):
     """Error to indicate unrecognized pyonwater native unit."""
 

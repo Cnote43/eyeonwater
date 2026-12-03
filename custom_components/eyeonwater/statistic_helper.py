@@ -168,7 +168,7 @@ def convert_cost_statistic_data(
     return [
         StatisticData(
             start=row.dt,
-            sum=row.reading * unit_price,
+            sum=(row.reading - BASELINE_READING) * unit_price,
             state=row.reading * unit_price,
         )
         for row in data
